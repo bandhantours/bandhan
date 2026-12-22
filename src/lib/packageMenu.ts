@@ -24,6 +24,7 @@ const DEFAULT_MENU: Array<[id: string, label: string, section: PackageMenuSectio
   ["bali-island-dreams", "Bali — Island of Dreams", "International"],
   ["amazing-thailand", "Amazing Thailand", "International"],
   ["singapore-malaysia-thailand", "Singapore, Malaysia & Thailand", "International"],
+  ["singapore-malaysia-best", "Best of Singapore Malaysia", "International"],
   ["mesmerizing-vietnam", "Mesmerizing Vietnam", "International"],
   ["bhutan-tour", "Bhutan Tour", "International"],
   ["best-of-europe-2027", "Best of Europe", "International"],
