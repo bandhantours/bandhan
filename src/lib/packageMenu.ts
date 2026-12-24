@@ -21,6 +21,13 @@ const DEFAULT_MENU: Array<[id: string, label: string, section: PackageMenuSectio
   ["sampurna-karnataka", "Sampurna Karnataka", "Domestic"],
   ["south-india-temple-tour", "South India Temple Tour", "Domestic"],
   ["special-kerala", "Special Kerala", "Domestic"],
+  ["vaishnovdevi-kashmir-paradise", "Vaishnodevi & Kashmir", "Domestic"],
+  ["rajasthan-mewad", "Rajasthan Mewar", "Domestic"],
+  ["incredible-gujrat", "Incredible Gujarat", "Domestic"],
+  ["golden-tringle-with-vrindavan-khatu-shyam-ji", "Golden Triangle & Vrindavan", "Domestic"],
+  ["bhubaneswar-puri", "Bhubaneswar & Puri", "Domestic"],
+  ["sampurna-himachal", "Sampurna Himachal", "Domestic"],
+  ["uttarkand-with-kaichi-dham", "Uttarakhand & Kaichi Dham", "Domestic"],
   ["bali-island-dreams", "Bali — Island of Dreams", "International"],
   ["amazing-thailand", "Amazing Thailand", "International"],
   ["singapore-malaysia-thailand", "Singapore, Malaysia & Thailand", "International"],
@@ -28,9 +35,10 @@ const DEFAULT_MENU: Array<[id: string, label: string, section: PackageMenuSectio
   ["mesmerizing-vietnam", "Mesmerizing Vietnam", "International"],
   ["bhutan-tour", "Bhutan Tour", "International"],
   ["best-of-europe-2027", "Best of Europe", "International"],
-  ["japan-autumn-delights", "Japan Autumn Delights", "International"],
+  ["japan-autumn-delights", "Japan — Land of Cherry Blossom", "International"],
   ["scandinavia-northern-lights", "Scandinavia & Northern Lights", "International"],
   ["nepal", "Nepal", "International"],
+  ["srilanka", "Sri Lanka", "International"],
 ];
 const DEFAULT_ORDER = new Map(DEFAULT_MENU.map(([id], index) => [id, index]));
 const DEFAULT_LABEL = new Map(DEFAULT_MENU.map(([id, label]) => [id, label]));

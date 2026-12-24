@@ -66,6 +66,9 @@ function useSearchSuggestions(query: string, limit = 6): Suggestion[] {
   }, [query, packages, posts, limit]);
 }
 
+/** Header menu sections with more tours than this are laid out in two columns. */
+const LONG_MENU_SECTION = 8;
+
 interface NavbarProps {
   onEnquiryClick?: () => void;
   /** Pair the homepage campaign with a floating navy navigation bar. */
@@ -347,7 +350,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquiryClick, solidAtTop: forc
                     : "pointer-events-none invisible -translate-y-2 opacity-0"
                 }`}
                 >
-                  <div className="grid px-7 py-8" style={{ gridTemplateColumns: `repeat(${Math.max(packageGroups.length, 1)}, minmax(0, 1fr))` }}>
+                  {/* Long sections take two columns so the open menu still fits a laptop screen; it scrolls if it doesn't. */}
+                  <div
+                    className="grid max-h-[calc(100dvh-13rem)] overflow-y-auto overscroll-contain px-7 py-8"
+                    style={{
+                      gridTemplateColumns:
+                        packageGroups
+                          .map((group) => `minmax(0, ${group.items.length > LONG_MENU_SECTION ? 2 : 1}fr)`)
+                          .join(" ") || "minmax(0, 1fr)",
+                    }}
+                  >
                     {packageGroups.map((group, groupIndex) => (
                       <section
                         key={group.heading}
@@ -360,9 +372,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onEnquiryClick, solidAtTop: forc
                         >
                           {group.heading}
                         </h3>
-                        <ul className="mt-4 space-y-0.5">
+                        <ul className={`mt-4 ${group.items.length > LONG_MENU_SECTION ? "columns-2 gap-x-4" : ""}`}>
                           {group.items.map((item) => (
-                            <li key={item.label}>
+                            <li key={item.label} className="mb-0.5 break-inside-avoid">
                               <Link
                                 href={item.href}
                                 onClick={() => {
